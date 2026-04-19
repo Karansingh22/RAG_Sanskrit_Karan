@@ -1,0 +1,51 @@
+TECHNICAL REPORT: SANSKRIT INTELLIGENT RAG SYSTEM
+=====================================================
+Date: April 19, 2026
+Deployment: Local CPU
+
+1. OVERVIEW
+-----------
+This system provides an end-to-end Retrieval-Augmented Generation (RAG) 
+pipeline for Sanskrit Sanskrit documents. It allows users to query 
+complex Ayurvedic and literary texts using natural language.
+
+2. ARCHITECTURE
+---------------
+The system is built on a modular "Retriever-Generator" architecture 
+using LangChain 1.x and Streamlit.
+
+A. DOCUMENT PROCESSING (Retriever)
+- Custom chunking using Sanskrit punctuation (shlokas).
+- MD5-based deduplication to prevent redundant data.
+- Multilingual sentence embeddings (MiniLM) for cross-lingual search.
+- ChromaDB vector store for high-speed local indexing.
+
+B. REASONING ENGINE (RAG Pipeline)
+- Streamlined LangChain Expression Language (LCEL) architecture.
+- Provider-agnostic chat interface (ChatHuggingFace).
+- Precision-focused generation restricted entirely to retrieved context.
+- Fallback mechanisms for unanswerable queries.
+
+C. GENERATION (Generator)
+- Model: Qwen 2.5 0.5B Instruct.
+- Platform: 100% CPU-based inference.
+- Persona: Expert Sanskrit Literature Assistant.
+
+3. KEY FEATURES
+---------------
+- Cross-lingual queries: Ask in English/Hindi, retrieve Sanskrit.
+- Low resource usage: Runs entirely locally without GPU.
+- Clean UI: Minimalist interface with source chunk auto-citations.
+
+4. DIRECTORY STRUCTURE
+----------------------
+/code
+  /agent      - Core RAG Pipeline Logic (rag_agent.py)
+  /tools      - Document processing, Embeddings, and Retrieval
+/data
+  /raw        - Source Documents
+  /chroma_db  - Indexed Data
+/models       - Local Model Files (Optional)
+
+=====================================================
+END OF REPORT
